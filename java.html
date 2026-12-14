@@ -6,34 +6,65 @@
     <title>زائر سرای شریتمداری</title>
 </head>
 <body dir="rtl">
-    <style>
-        *{
-            margin: 0px;padding: 0px; font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-        }
-        header{
-            background-color:rgba(69, 136, 54, 0.808); padding: 5px;
-        }
-        button{
-            width: 120px; background-color: rgba(226, 123, 5, 0.459);color: rgb(0, 0, 0);
-        }
-        .name{
-            width: 400px; margin: 10px;
-        }
-        a{
-            text-decoration: none;
-        }
-    </style>
-    <header>
-        <div>
-            <nav dir="ltr">
-                <a href="index.html">صفحه اصلی </a>
-                <a href="">|</a>
-            </nav>
-        </div>
-    <form action="">
-        <input type="text" placeholder="نام و نام خانوادگی" required>
-        <input type="text" placeholder="شماره تلفن" required>
-        <input type="text" placeholder="تاریخ تولد" required>
-    </form>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Vazirmatn',sans-serif;}
+body{background:#faf6ef;color:#263b30;}
+header{background:#143528;color:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+.logo{font-size:23px;font-weight:800;}
+nav{display:flex;align-items:center;gap:25px;}
+nav a{color:#f5efe3;text-decoration:none;transition:.3s;}
+nav a:hover{color:#d7b34c;}
+.auth{display:flex;gap:10px;}
+button{border:none;cursor:pointer;padding:10px 22px;border-radius:8px;font-size:14px;transition:.3s;}
+.login{background:transparent;color:white;border:1px solid #d7b34c;}
+.register{background:#c9a227;color:#143528;}
+button:hover{transform:translateY(-3px);opacity:.9;}
+.hero{min-height:430px;padding:90px 8%;display:flex;align-items:center;background:linear-gradient(90deg,rgba(20,53,40,.93),rgba(20,53,40,.55)),url('https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=1600') center/cover;color:white;}
+.hero-content{max-width:650px;}
+.hero h1{font-size:clamp(28px,5vw,45px);margin-bottom:20px;}
+.hero p{line-height:2.2;color:#eee8dc;margin-bottom:25px;}
+.hero button{background:#c9a227;color:#143528;font-weight:bold;}
+.container{padding:65px 8%;}
+.section-title{text-align:center;margin-bottom:40px;}
+.section-title h2{font-size:28px;margin-bottom:10px;}
+.section-title p{color:#777;}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;}
+.card{background:white;padding:30px 22px;border-radius:15px;text-align:center;box-shadow:0 5px 25px rgba(0,0,0,.05);transition:.3s;border-bottom:3px solid transparent;}
+.card:hover{transform:translateY(-8px);border-bottom-color:#c9a227;box-shadow:0 12px 30px rgba(0,0,0,.1);}
+.card .icon{font-size:38px;margin-bottom:15px;}
+.card h3{margin-bottom:12px;font-size:19px;}
+.card p{color:#777;line-height:2;font-size:14px;}
+.card a{display:inline-block;margin-top:20px;background:#143528;color:white;padding:9px 20px;border-radius:7px;text-decoration:none;transition:.3s;}
+.card a:hover{background:#c9a227;color:#143528;}
+footer{background:#143528;color:#eee8dc;text-align:center;padding:25px;line-height:2;}
+@media screen and (max-width:900px){
+header{padding:18px 4%;gap:18px;}
+.logo{font-size:20px;}
+nav{gap:15px;}
+.hero{min-height:380px;padding:65px 6%;}
+.container{padding:50px 5%;}
+}
+@media screen and (max-width:600px){
+header{flex-direction:column;padding:20px 15px;gap:20px;}
+.logo{font-size:21px;text-align:center;}
+nav{width:100%;justify-content:center;flex-wrap:wrap;gap:15px;}
+nav a{font-size:13px;}
+.auth{width:100%;justify-content:center;}
+.auth button{flex:1;max-width:140px;}
+.hero{min-height:350px;padding:55px 20px;text-align:center;background-position:center;}
+.hero-content{width:100%;}
+.hero h1{font-size:27px;line-height:1.8;}
+.hero p{font-size:13px;line-height:2;}
+.hero button{width:100%;max-width:250px;}
+.container{padding:45px 18px;}
+.section-title h2{font-size:22px;}
+.section-title p{font-size:12px;line-height:2;}
+.cards{grid-template-columns:1fr;gap:18px;}
+.card{padding:25px 18px;}
+.card:hover{transform:translateY(-4px);}
+footer{padding:22px 15px;font-size:13px;}
+}
+</style>
 </body>
 </html>
