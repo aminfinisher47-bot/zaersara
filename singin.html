@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ثبت نام | زائرسَرای شریعتمداری</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Vazirmatn',sans-serif;}
+body{background:#faf6ef;color:#263b30;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;}
+.register-box{background:white;width:100%;max-width:480px;padding:35px;border-radius:18px;box-shadow:0 8px 35px rgba(0,0,0,.08);}
+.register-box h1{text-align:center;color:#143528;font-size:25px;margin-bottom:10px;}
+.description{text-align:center;color:#777;font-size:13px;margin-bottom:30px;}
+.form-group{margin-bottom:18px;}
+.form-group label{display:block;margin-bottom:8px;font-size:14px;font-weight:600;}
+.form-group input{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;outline:none;font-size:14px;transition:.3s;}
+.form-group input:focus{border-color:#c9a227;box-shadow:0 0 0 3px rgba(201,162,39,.12);}
+.submit-btn{width:100%;padding:13px;background:#143528;color:white;border:none;border-radius:8px;font-size:15px;cursor:pointer;transition:.3s;}
+.submit-btn:hover{background:#c9a227;color:#143528;}
+.login-link{text-align:center;margin-top:22px;font-size:13px;color:#777;}
+.login-link a{color:#143528;text-decoration:none;font-weight:bold;}
+@media(max-width:500px){
+.register-box{padding:25px 18px;}
+.register-box h1{font-size:22px;}
+}
+</style>
+</head>
+<body>
+<div class="register-box">
+<h1>ایجاد حساب کاربری</h1>
+<p class="description">به زائرسَرای شریعتمداری خوش آمدید</p>
+<form id="registerForm">
+<div class="form-group">
+<label for="firstname">نام</label>
+<input type="text" id="firstname" name="firstname" placeholder="نام خود را وارد کنید" required>
+</div>
+<div class="form-group">
+<label for="lastname">نام خانوادگی</label>
+<input type="text" id="lastname" name="lastname" placeholder="نام خانوادگی خود را وارد کنید" required>
+</div>
+<div class="form-group">
+<label for="nationalcode">کد ملی</label>
+<input type="text" id="nationalcode" name="nationalcode" placeholder="کد ملی ۱۰ رقمی" inputmode="numeric" maxlength="10" required>
+</div>
+<div class="form-group">
+<label for="phone">شماره موبایل</label>
+<input type="tel" id="phone" name="phone" placeholder="09xxxxxxxxx" required>
+</div>
+<div class="form-group">
+<label for="email">ایمیل</label>
+<input type="text" id="email" name="email" placeholder="مثلاً amin" required>
+</div>
+<div class="form-group">
+<label for="password">رمز عبور</label>
+<input type="password" id="password" name="password" placeholder="حداقل ۸ کاراکتر" minlength="8" required>
+</div>
+<button type="submit" class="submit-btn">ثبت نام</button>
+</form>
+<div class="login-link">
+قبلاً ثبت نام کرده‌اید؟ <a href="login.html">ورود به حساب</a>
+</div>
+</div>
+<script>
+let form = document.querySelector("#registerForm");
+let nationalCode = document.querySelector("#nationalcode");
+let email = document.querySelector("#email");
+
+email.addEventListener("blur", function() {
+    let value = email.value.trim();
+
+    if(value !== "" && !value.includes("@")) {
+        email.value = value + "@gmail.com";
+    }
+});
+
+form.addEventListener("submit", function(event) {
+    let code = nationalCode.value.trim();
+
+    if(!/^[0-9]{10}$/.test(code)) {
+        event.preventDefault();
+        alert("کد ملی باید دقیقاً ۱۰ رقم باشد!");
+        nationalCode.focus();
+        return;
+    }
+
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        event.preventDefault();
+        alert("لطفاً یک آدرس ایمیل معتبر وارد کنید!");
+        email.focus();
+        return;
+    }
+
+    alert("اعتبارسنجی اولیه با موفقیت انجام شد!");
+    event.preventDefault();
+});
+</script>
+</body>
+</html>

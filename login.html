@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود به حساب | زائرسَرای شریعتمداری</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Vazirmatn", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f5f3eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 40px 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 35px rgba(0,0,0,0.07);
+        }
+
+        .logo {
+            text-align: center;
+            color: #1d4937;
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #858b84;
+            font-size: 13px;
+            margin-bottom: 35px;
+        }
+
+        h2 {
+            color: #26352c;
+            font-size: 21px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #48564d;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            height: 48px;
+            padding: 0 14px;
+            border: 1px solid #dfe4dd;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            background: #fcfcfa;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #1d4937;
+            box-shadow: 0 0 0 3px rgba(29,73,55,0.08);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-left: 75px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #1d4937;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .login-button {
+            width: 100%;
+            height: 49px;
+            margin-top: 8px;
+            background: #1d4937;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-button:hover {
+            background: #143a29;
+        }
+
+        .login-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            display: none;
+            margin-top: 17px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .message.error {
+            display: block;
+            background: #fff0ef;
+            color: #a33131;
+        }
+
+        .message.success {
+            display: block;
+            background: #edf7ef;
+            color: #21643b;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #858b84;
+            line-height: 2.5;
+        }
+
+        .links a {
+            color: #1d4937;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #7c827b;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        @media screen and (max-width: 500px) {
+            body {
+                padding: 15px;
+            }
+
+            .login-container {
+                padding: 32px 23px;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <div class="logo">
+            زائرسَرای شریعتمداری
+        </div>
+
+        <p class="subtitle">
+            به حساب کاربری خود وارد شوید
+        </p>
+
+        <h2>ورود به حساب کاربری</h2>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label for="email">آدرس ایمیل</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="example@gmail.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">رمز عبور</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="رمز عبور خود را وارد کنید"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        id="togglePassword"
+                    >
+                        نمایش
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="login-button" id="loginButton">
+                ورود به حساب
+            </button>
+
+            <div class="message" id="message"></div>
+
+        </form>
+
+        <div class="links">
+            حساب کاربری ندارید؟
+            <a href="singin.html">ثبت‌نام کنید</a>
+        </div>
+
+        <a href="index.html" class="back-home">
+            بازگشت به صفحه اصلی
+        </a>
+
+    </main>
+
+    <script>
+        const loginForm = document.getElementById("loginForm");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const loginButton = document.getElementById("loginButton");
+        const message = document.getElementById("message");
+        const togglePassword = document.getElementById("togglePassword");
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = "message " + type;
+        }
+
+        togglePassword.addEventListener("click", () => {
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                togglePassword.textContent = "مخفی کردن";
+            } else {
+                passwordInput.type = "password";
+                togglePassword.textContent = "نمایش";
+            }
+        });
+
+        loginForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            if (!email || !password) {
+                showMessage("لطفاً تمام فیلدها را تکمیل کنید.", "error");
+                return;
+            }
+
+            loginButton.disabled = true;
+            loginButton.textContent = "در حال بررسی...";
+            message.className = "message";
+
+            try {
+                const response = await fetch("/api/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    credentials: "same-origin",
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    showMessage("ورود موفقیت‌آمیز بود. در حال انتقال...", "success");
+
+                    setTimeout(() => {
+                        window.location.href = "index.html";
+                    }, 700);
+
+                } else {
+                    showMessage(
+                        result.message || "ایمیل یا رمز عبور اشتباه است.",
+                        "error"
+                    );
+                }
+
+            } catch (error) {
+                showMessage("ارتباط با سرور برقرار نشد.", "error");
+            } finally {
+                loginButton.disabled = false;
+                loginButton.textContent = "ورود به حساب";
+            }
+        });
+
+        // اگر کاربر قبلاً وارد شده باشد، صفحه ورود دوباره نمایش داده نشود.
+        async function checkExistingLogin() {
+            try {
+                const response = await fetch("/api/me");
+
+                if (response.ok) {
+                    window.location.replace("index.html");
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+        checkExistingLogin();
+    </script>
+
+</body>
+</html>
