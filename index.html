@@ -166,23 +166,138 @@
             padding: 25px;
             line-height: 2;
         }
-        @media(max-width: 700px) {
-            header {
-                flex-direction: column;
-            }
-            nav {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 15px;
-            }
-            .hero {
-                padding: 65px 7%;
-                text-align: center;
-            }
-            .container {
-                padding: 45px 6%;
-            }
-        }
+        
+/* Tablet */
+@media screen and (max-width: 900px) {
+
+    header {
+        padding: 18px 4%;
+        gap: 18px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 380px;
+        padding: 65px 6%;
+    }
+
+    .container {
+        padding: 50px 5%;
+    }
+
+}
+
+/* Mobile */
+@media screen and (max-width: 600px) {
+
+    /* Header */
+
+    header {
+        flex-direction: column;
+        padding: 20px 15px;
+        gap: 20px;
+    }
+
+    .logo {
+        font-size: 21px;
+        text-align: center;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .auth {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .auth button {
+        flex: 1;
+        max-width: 140px;
+    }
+
+    /* Hero */
+
+    .hero {
+        min-height: 350px;
+        padding: 55px 20px;
+        text-align: center;
+        background-position: center;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+        line-height: 1.8;
+    }
+
+    .hero p {
+        font-size: 13px;
+        line-height: 2;
+    }
+
+    .hero button {
+        width: 100%;
+        max-width: 250px;
+    }
+
+    /* Main */
+
+    .container {
+        padding: 45px 18px;
+    }
+
+    .section-title h2 {
+        font-size: 22px;
+    }
+
+    .section-title p {
+        font-size: 12px;
+        line-height: 2;
+    }
+
+    /* Cards */
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .card {
+        padding: 25px 18px;
+    }
+
+    .card:hover {
+        transform: translateY(-4px);
+    }
+
+    /* Footer */
+
+    footer {
+        padding: 22px 15px;
+        font-size: 13px;
+    }
+
+}
+
     </style>
 </head>
 <body>
