@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>زائرسَرای شریعتمداری</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        body {
+            background: #faf6ef;
+            color: #263b30;
+        }
+        header {
+            background: #143528;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        nav a {
+            color: #f5efe3;
+            text-decoration: none;
+            transition: .3s;
+        }
+        nav a:hover {
+            color: #d7b34c;
+        }
+        .auth {
+            display: flex;
+            gap: 10px;
+        }
+        button {
+            border: none;
+            cursor: pointer;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: .3s;
+        }
+        .login {
+            background: transparent;
+            color: white;
+            border: 1px solid #d7b34c;
+        }
+        .register {
+            background: #c9a227;
+            color: #143528;
+        }
+        button:hover {
+            transform: translateY(-3px);
+            opacity: .9;
+        }
+        /* Hero */
+        .hero {
+            min-height: 430px;
+            padding: 90px 8%;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(20,53,40,.93), rgba(20,53,40,.55)),
+                url('https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=1600')
+                center/cover;
+            color: white;
+        }
+        .hero-content {
+            max-width: 650px;
+        }
+        .hero h1 {
+            font-size: clamp(28px, 5vw, 45px);
+            margin-bottom: 20px;
+        }
+        .hero p {
+            line-height: 2.2;
+            color: #eee8dc;
+            margin-bottom: 25px;
+        }
+        .hero button {
+            background: #c9a227;
+            color: #143528;
+            font-weight: bold;
+        }
+        .container {
+            padding: 65px 8%;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .section-title h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .section-title p {
+            color: #777;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+        .card {
+            background: white;
+            padding: 30px 22px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,.05);
+            transition: .3s;
+            border-bottom: 3px solid transparent;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            border-bottom-color: #c9a227;
+            box-shadow: 0 12px 30px rgba(0,0,0,.1);
+        }
+        .card .icon {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+        .card h3 {
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+        .card p {
+            color: #777;
+            line-height: 2;
+            font-size: 14px;
+        }
+        .card a {
+            display: inline-block;
+            margin-top: 20px;
+            background: #143528;
+            color: white;
+            padding: 9px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            transition: .3s;
+        }
+        .card a:hover {
+            background: #c9a227;
+            color: #143528;
+        }
+
+        footer {
+            background: #143528;
+            color: #eee8dc;
+            text-align: center;
+            padding: 25px;
+            line-height: 2;
+        }
+        @media(max-width: 700px) {
+            header {
+                flex-direction: column;
+            }
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            .hero {
+                padding: 65px 7%;
+                text-align: center;
+            }
+            .container {
+                padding: 45px 6%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">زائرسَرای شریعتمداری</div>
+        <nav>
+            <a href="#">صفحه اصلی</a>
+            <a href="#services">امکانات</a>
+            <a href="#about">درباره ما</a>
+            <a href="#contact">ارتباط با ما</a>
+        </nav>
+        <div class="auth">
+            <button class="login">ورود</button>
+            <button class="register">عضویت</button>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>به زائرسَرای شریعتمداری خوش آمدید</h1>
+            <p>
+                محیطی آرام و مناسب برای اقامت زائران عزیز.
+                ما تلاش می‌کنیم تجربه‌ای دلنشین و راحت از اقامت
+                را برای شما فراهم کنیم.
+            </p>
+            <button>آشنایی بیشتر با زائرسرا</button>
+        </div>
+    </section>
+    <main class="container" id="services">
+        <div class="section-title">
+            <h2>خدمات و امکانات زائرسرا</h2>
+            <p>اطلاعات مورد نیاز خود را از بخش‌های زیر مشاهده کنید.</p>
+        </div>
+        <div class="cards">
+            <div class="card">
+                <div class="icon">🏨</div>
+                <h3>اطلاعات اسکان</h3>
+                <p>مشاهده اطلاعات اتاق‌ها و شرایط اقامت در زائرسرا.</p>
+                <a href="#">مشاهده اطلاعات</a>
+            </div>
+            <div class="card">
+                <div class="icon">📸</div>
+                <h3>تصاویر زائرسرا</h3>
+                <p>مشاهده تصاویر محیط و امکانات مجموعه.</p>
+                <a href="#">مشاهده تصاویر</a>
+            </div>
+            <div class="card" id="about">
+                <div class="icon">🌿</div>
+                <h3>درباره زائرسرا</h3>
+                <p>با مجموعه، خدمات و اهداف زائرسرا بیشتر آشنا شوید.</p>
+                <a href="#">بیشتر بدانید</a>
+            </div>
+        </div>
+    </main>
+    <footer id="contact">
+        <p>زائرسَرای شریعتمداری</p>
+        <p>تمامی حقوق این وب‌سایت محفوظ است.</p>
+    </footer>
+</body>
+</html>
